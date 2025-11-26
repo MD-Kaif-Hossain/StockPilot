@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tradex — Dashboard</title>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/Front-end/css/styles.css" />
+</head>
+<body>
+  <div style="max-width:1300px;margin:auto;padding:14px">
+   <header class="header">
+  <div class="brand">
+    <div class="logo">
+      
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="spg" x1="0" y1="0" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#7c3aed"/>
+            <stop offset="1" stop-color="#00d4ff"/>
+          </linearGradient>
+        </defs>
+        <rect width="46" height="46" rx="10" fill="url(#spg)"/>
+        <text x="50%" y="55%" text-anchor="middle"
+              font-size="20" font-family="Inter, sans-serif"
+              font-weight="700" fill="#041225">SP</text>
+      </svg>
+    </div>
+
+    <div class="brand-text">
+      <h1>StockPilot</h1>
+      <div class="meta">Simulated trading — learn & experiment</div>
+    </div>
+  </div>
+
+  <div class="balance">
+    Balance: <strong id="header-balance">$100,000.00</strong>
+  </div>
+</header>
+
+
+
+    <div class="app">
+      <div class="left">
+        <div class="main-card">
+          <div class="market-top">
+            <div class="search"><input id="search" placeholder="Search symbol, e.g., AAPL, TSLA" /></div>
+            <div style="display:flex;gap:8px"><button id="refresh" class="secondary">Refresh</button><button id="tutorial" class="secondary">Tutorial</button></div>
+          </div>
+
+          <div class="market-grid">
+            <div class="stocks" id="stocks-list">
+              
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-top"><div><strong id="chart-symbol">AAPL</strong><div class="small" id="chart-sub">Apple Inc.</div></div>
+                <div class="timeframe">
+                  <button class="tf-btn active" data-interval="1d">1D</button>
+                  <button class="tf-btn" data-interval="5d">5D</button>
+                  <button class="tf-btn" data-interval="1m">1M</button>
+                  <button class="tf-btn" data-interval="1y">1Y</button>
+                </div>
+              </div>
+              <canvas id="priceChart" height="260"></canvas>
+              <div style="display:flex;justify-content:space-between;margin-top:8px"><div class="small">Last: <span id="last-price">-</span></div><div class="small">Change: <span id="last-chg">-</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="main-card" style="margin-top:12px;padding:12px">
+          <h3 style="margin-top:0">Market News & Learning</h3>
+          <div id="learning" class="small">Click "Tutorial" to see guided lessons. Or try basic simulated strategies from the backend.</div>
+        </div>
+      </div>
+
+      <aside class="right">
+        <div class="wallet">
+          <div class="small">Virtual Wallet</div>
+          <div class="amount" id="wallet-amount">$100,000.00</div>
+          <div class="small">Buying Power: <span id="buying-power">$100,000.00</span></div>
+          <div class="action-row"><button id="deposit" class="secondary">Deposit</button><button id="withdraw" class="secondary">Withdraw</button><button id="open-order" class="btn-buy">New Order</button></div>
+        </div>
+
+        <div class="positions">
+          <strong>Positions</strong>
+          <div id="pos-list" style="margin-top:8px"></div>
+        </div>
+
+        <div class="main-card small" style="padding:12px">
+          <strong>Quick Actions</strong>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+            <button id="backtest" class="secondary">Run Backtest</button>
+            <button id="algos" class="secondary">Algorithmic Lab</button>
+            <button id="reports" class="secondary">Download Report</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+
+  </div>
+
+  <!-- Modal template -->
+  <div id="modal-root" style="display:none"></div>
+
+ <script src="app.js"></script>
+</body>
+</html>

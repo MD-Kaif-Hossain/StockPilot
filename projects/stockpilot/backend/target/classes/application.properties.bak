@@ -1,0 +1,14 @@
+server.port=8080
+
+# MySQL connection (adjust if necessary)
+spring.datasource.url=jdbc:mysql://localhost:3306/tradesim?serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true
+spring.datasource.username=Kaif
+spring.datasource.password=Kaif@123
+
+# JPA
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
+
+# for CORS config default (if not set)
+frontend.origin=http://localhost:8000
